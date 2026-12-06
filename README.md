@@ -262,6 +262,13 @@ docker exec certbot-desec certbot certonly \
 docker exec certbot-desec cat /etc/letsencrypt/logs/renewal.log
 ```
 
+### "value too great for base" Error
+
+Older images interpreted zero-padded hours and minutes as octal numbers, causing
+renewal scheduling to fail on `08` or `09`. The entrypoint now explicitly treats
+these values as decimal. Update to an image containing this fix and recreate the
+container; restarting an existing container does not update its image.
+
 ## Updating
 
 ```bash

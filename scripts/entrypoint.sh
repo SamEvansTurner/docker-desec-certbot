@@ -125,8 +125,8 @@ echo "==================================================="
 
 # Sleep loop for daily renewal checks
 while true; do
-    # Get current hour
-    current_hour=$(date +%H)
+    # Force decimal interpretation of zero-padded date values.
+    current_hour=$((10#$(date +%H)))
     
     # If it's past 2 AM, sleep until tomorrow 2 AM (26 hours minus current time past 2 AM)
     # If it's before 2 AM, sleep until today 2 AM
@@ -139,7 +139,7 @@ while true; do
     fi
     
     # Add current minutes to be more precise
-    current_min=$(date +%M)
+    current_min=$((10#$(date +%M)))
     sleep_seconds=$(((hours_until_2am * 3600) - (current_min * 60)))
     echo "Current time: $(date)"
     echo "Next renewal check in approximately $hours_until_2am hours"
